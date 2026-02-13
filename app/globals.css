@@ -1,26 +1,518 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: 100vw;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: 'Vazirmatn', Arial, Helvetica, sans-serif;
+  overscroll-behavior-x: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: 100vw;
+  min-height: 100vh;
 }
+
+/* Hide scrollbar for mobile */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area for iOS */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Touch feedback */
+@media (hover: none) {
+  button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* انیمیشن‌های سفارشی */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float-up {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* کلاس‌های سفارشی */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-effect-strong {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.animate-float-up {
+  animation: float-up 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* افکت‌های هاور */
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+}
+
+/* اسکرول بار سفارشی */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* افکت‌های ذرات */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: float-up 10s infinite;
+}
+
+/* افکت نئون */
+.neon-text {
+  text-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.8),
+    0 0 20px rgba(59, 130, 246, 0.6),
+    0 0 30px rgba(59, 130, 246, 0.4);
+}
+
+.neon-border {
+  box-shadow: 
+    0 0 10px rgba(59, 130, 246, 0.5),
+    inset 0 0 10px rgba(59, 130, 246, 0.2);
+}
+
+/* کارت‌های خفن */
+.weather-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: all 0.6s;
+}
+
+.weather-card:hover::before {
+  left: 100%;
+}
+
+.weather-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* افکت موج */
+.wave-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-effect::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.wave-effect:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* لودینگ خفن */
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* افکت تایپ */
+.typing-effect {
+  overflow: hidden;
+  border-right: 2px solid;
+  white-space: nowrap;
+  animation: typing 3s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* ========== انیمیشن‌های آب و هوا ========== */
+
+/* انیمیشن‌های ابر */
+@keyframes cloud-float-3d { 
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(-5px, -6px); }
+}
+
+@keyframes cloud-drift { 
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(-10px) translateY(-4px); }
+}
+
+@keyframes cloud-puff { 
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* انیمیشن‌های خورشید */
+@keyframes sun-rotate { 
+  from { transform: rotate(0deg); } 
+  to { transform: rotate(360deg); } 
+}
+
+@keyframes sun-pulse { 
+  0%, 100% { 
+    transform: translate(-50%, -50%) scale(1); 
+    box-shadow: 0 0 40px rgba(251,191,36,0.8), 0 0 60px rgba(251,191,36,0.5); 
+  }
+  50% { 
+    transform: translate(-50%, -50%) scale(1.03); 
+    box-shadow: 0 0 50px rgba(251,191,36,0.9), 0 0 70px rgba(251,191,36,0.6); 
+  }
+}
+
+@keyframes sun-shimmer { 
+  0%, 100% { transform: rotate(0deg); opacity: 0.7; }
+  50% { transform: rotate(180deg); opacity: 0.9; }
+}
+
+@keyframes sun-halo { 
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.08); }
+}
+
+@keyframes pulse-ray { 
+  0%, 100% { opacity: 0.6; transform: scaleY(1); }
+  50% { opacity: 0.85; transform: scaleY(1.08); }
+}
+
+@keyframes ray-spread { 
+  0%, 100% { opacity: 0.5; transform: scaleY(1); }
+  50% { opacity: 0.75; transform: scaleY(1.1); }
+}
+
+/* انیمیشن‌های ماه و ستاره */
+@keyframes twinkle-float { 
+  0%, 100% { opacity: 0.4; transform: scale(0.8) translateY(0px) translateX(0px); }
+  50% { opacity: 1; transform: scale(1.2) translateY(-3px) translateX(0px); }
+}
+
+@keyframes star-rays { 
+  0%, 100% { opacity: 0.4; transform: rotate(0deg); }
+  50% { opacity: 0.7; transform: rotate(45deg); }
+}
+
+@keyframes orbit-moon { 
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-gentle { 
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50% { transform: translate(-50%, -50%) translateY(-5px); }
+}
+
+@keyframes moon-glow { 
+  0%, 100% { opacity: 0.4; transform: rotate(0deg); }
+  50% { opacity: 0.6; transform: rotate(180deg); }
+}
+
+@keyframes moon-halo { 
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.06); }
+}
+
+/* انیمیشن‌های باران */
+@keyframes rain-realistic { 
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(70px) translateX(-6px); opacity: 0; }
+}
+
+@keyframes rain-splash { 
+  0% { transform: scaleX(0); opacity: 0; }
+  50% { transform: scaleX(1.2); opacity: 0.6; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes rain-storm { 
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+  8% { opacity: 0.85; }
+  92% { opacity: 0.8; }
+  100% { transform: translateY(75px) translateX(-12px); opacity: 0; }
+}
+
+/* انیمیشن‌های برف */
+@keyframes snowflake-fall { 
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.8; }
+  100% { transform: translateY(80px) translateX(20px); opacity: 0; }
+}
+
+@keyframes snowflake-spin { 
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* انیمیشن‌های رعد و برق */
+@keyframes lightning-strike { 
+  0%, 30%, 50%, 100% { opacity: 0; transform: scale(0.98); }
+  15% { opacity: 0.9; transform: scale(1.08); }
+  40% { opacity: 0.85; transform: scale(1.04); }
+}
+
+@keyframes lightning-flash { 
+  0%, 90%, 100% { opacity: 0; }
+  92% { opacity: 0.5; }
+  95% { opacity: 0.3; }
+}
+
+/* انیمیشن‌های مه */
+@keyframes fog-layer { 
+  0% { transform: translateX(-100%); opacity: 0.25; }
+  50% { opacity: 0.5; }
+  100% { transform: translateX(100%); opacity: 0.25; }
+}
+
+@keyframes fog-particle { 
+  0%, 100% { transform: translate(0px, 0px); opacity: 0.3; }
+  50% { transform: translate(-6px, -12px); opacity: 0.6; }
+}
+
+@keyframes fog-cloud { 
+  0%, 100% { transform: translateX(0px) translateY(0px); opacity: 0.35; }
+  50% { transform: translateX(-12px) translateY(-5px); opacity: 0.55; }
+}
+
+@keyframes float-random { 
+  0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+  50% { transform: translate(-5px, -10px); opacity: 0.6; }
+}
+
+/* کلاس‌های انیمیشن */
+.animate-cloud-float-3d { animation: cloud-float-3d 5s ease-in-out infinite; }
+.animate-cloud-drift { animation: cloud-drift 6s ease-in-out infinite; }
+.animate-cloud-puff { animation: cloud-puff 4s ease-in-out infinite; }
+.animate-sun-rotate { animation: sun-rotate 25s linear infinite; }
+.animate-sun-pulse { animation: sun-pulse 3.5s ease-in-out infinite; }
+.animate-sun-shimmer { animation: sun-shimmer 5s ease-in-out infinite; }
+.animate-sun-halo { animation: sun-halo 3.5s ease-in-out infinite; }
+.animate-pulse-ray { animation: pulse-ray 2s ease-in-out infinite; }
+.animate-ray-spread { animation: ray-spread 2.8s ease-in-out infinite; }
+.animate-twinkle-float { animation: twinkle-float 2.5s ease-in-out infinite; }
+.animate-star-rays { animation: star-rays 3s ease-in-out infinite; }
+.animate-orbit-moon { animation: orbit-moon 10s linear infinite; }
+.animate-float-gentle { animation: float-gentle 4s ease-in-out infinite; }
+.animate-moon-glow { animation: moon-glow 6s ease-in-out infinite; }
+.animate-moon-halo { animation: moon-halo 4s ease-in-out infinite; }
+.animate-rain-realistic { animation: rain-realistic 1.2s ease-in infinite; }
+.animate-rain-splash { animation: rain-splash 0.8s ease-out infinite; }
+.animate-rain-storm { animation: rain-storm 0.9s ease-in infinite; }
+.animate-snowflake-fall { animation: snowflake-fall 4s ease-in infinite; }
+.animate-snowflake-spin { animation: snowflake-spin 3.5s linear infinite; }
+.animate-lightning-strike { animation: lightning-strike 2.5s ease-in-out infinite; }
+.animate-lightning-flash { animation: lightning-flash 2.5s ease-in-out infinite; }
+.animate-fog-layer { animation: fog-layer 8s linear infinite; }
+.animate-fog-particle { animation: fog-particle 6s ease-in-out infinite; }
+.animate-fog-cloud { animation: fog-cloud 7s ease-in-out infinite; }
+.animate-float-random { animation: float-random 5s ease-in-out infinite; }

@@ -1,0 +1,90 @@
+// Prisma schema for Weather Monitoring Application
+// This defines the database structure for storing cities and their weather records
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// City model - stores cities we're monitoring
+model City {
+  id          String   @id @default(cuid())
+  name        String   // City name (e.g., "Tehran", "London")
+  nameFa      String?  // Persian name
+  country     String?  // Country code
+  lat         Float?   // Latitude
+  lon         Float?   // Longitude
+  isFavorite  Boolean  @default(false) // Is this a favorite city?
+  sessionId   String   @default("default") // Session ID for user isolation
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relationship: One city has many weather records
+  weatherRecords WeatherRecord[]
+  forecasts      Forecast[]
+  
+  @@unique([name, sessionId])
+  @@index([sessionId])
+  @@index([name])
+  @@index([isFavorite])
+}
+
+// WeatherRecord model - stores historical weather data
+model WeatherRecord {
+  id          String   @id @default(cuid())
+  temperature Float    // Temperature in Celsius
+  tempMin     Float?   // Minimum temperature
+  tempMax     Float?   // Maximum temperature
+  feelsLike   Float?   // Feels like temperature
+  humidity    Int      // Humidity percentage
+  condition   String   // Weather condition (e.g., "Clear", "Clouds", "Rain")
+  description String?  // Detailed description (e.g., "clear sky")
+  windSpeed   Float?   // Wind speed in m/s
+  windDeg     Int?     // Wind direction in degrees
+  pressure    Int?     // Atmospheric pressure in hPa
+  visibility  Int?     // Visibility in meters
+  cloudiness  Int?     // Cloudiness percentage
+  sunrise     DateTime? // Sunrise time
+  sunset      DateTime? // Sunset time
+  createdAt   DateTime @default(now())
+  
+  // Foreign key relationship
+  cityId String
+  city   City   @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  
+  @@index([cityId, createdAt])
+}
+
+// Forecast model - stores 7-day forecast data
+model Forecast {
+  id          String   @id @default(cuid())
+  date        DateTime // Forecast date
+  tempMin     Float    // Minimum temperature
+  tempMax     Float    // Maximum temperature
+  condition   String   // Weather condition
+  description String?  // Detailed description
+  humidity    Int      // Humidity percentage
+  windSpeed   Float?   // Wind speed
+  pop         Float?   // Probability of precipitation (0-1)
+  createdAt   DateTime @default(now())
+  
+  // Foreign key relationship
+  cityId String
+  city   City   @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  
+  @@index([cityId, date])
+}
+
+// SearchHistory model - stores user search history
+model SearchHistory {
+  id        String   @id @default(cuid())
+  cityName  String
+  sessionId String   @default("default") // Session ID for user isolation
+  searchedAt DateTime @default(now())
+  
+  @@index([sessionId, searchedAt])
+}

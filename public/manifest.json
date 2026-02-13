@@ -1,0 +1,19 @@
+{
+  "name": "هواشناسی من",
+  "short_name": "هواشناسی",
+  "description": "سیستم هواشناسی پیشرفته با امکانات کامل و پیش‌بینی دقیق",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#1e293b",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
